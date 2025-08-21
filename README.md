@@ -1,61 +1,40 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## Migration 
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Criamos o projeto com o seguinte comando:
 
-## About Laravel
+<b>composer create-project laravel/laravel fornecedores</b>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+No xampp o Apache e o MySql devem estar ligados para a conexão com o banco:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<img width="562" height="76" alt="print 2" src="https://github.com/user-attachments/assets/bd9fe583-9361-48e3-bd96-cedc35d7c2cd" />
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Após criar o projeto e o banco no phpMyAdmin, mudaremos o arquivo .env para a conexão:
 
-## Learning Laravel
+<img width="342" height="114" alt="print 1" src="https://github.com/user-attachments/assets/3ee25c9a-705e-4eeb-8b2c-d6eb3d0a92e2" />
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Agora criarenos a primeira migration pelo terminal:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+<b>php artisan make:migration create_cadastro_table</b>
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Trocaremos a função up() na migration criada:
 
-## Laravel Sponsors
+<img width="520" height="205" alt="print 4" src="https://github.com/user-attachments/assets/a5d1f603-bad9-483a-aa7d-9de78b83aa7c" />
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Faremos o mesmo processo para as demais migrations:
 
-### Premium Partners
+<b>php artisan make:migration create_estoque_table</b>
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+<img width="727" height="189" alt="print 5" src="https://github.com/user-attachments/assets/1e9f0fd1-04bc-4e4e-8e01-3bbec60458b5" />
 
-## Contributing
+<b>php artisan make:migration add_razao_social_and_nome_fantasia_to_cadastro_table</b>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+<img width="522" height="136" alt="print 6" src="https://github.com/user-attachments/assets/22619110-849b-4762-b26f-9014c0dbafc5" />
 
-## Code of Conduct
+Após isso, executaremos o seguinte comando para adicionar nossas tabelas no banco:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+<b>php artisan migrate</b>
 
-## Security Vulnerabilities
+<img width="701" height="52" alt="image" src="https://github.com/user-attachments/assets/d30aa193-aca6-4d22-b6c0-33282e99b243" />
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+<img width="545" height="38" alt="image" src="https://github.com/user-attachments/assets/08163c21-a7af-4867-a2bf-c692cd7efc47" />
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
